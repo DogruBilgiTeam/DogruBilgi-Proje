@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import logo from "@/assets/dogrubilgi-logo.png.asset.json";
 import { z } from "zod";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { questionSchema, readableAnswer, researchEventSchema, type Source } from "@/lib/research";
@@ -74,6 +75,7 @@ function Index() {
   const [asked, setAsked] = useState("");
   const [answer, setAnswer] = useState("");
   const [sources, setSources] = useState<Source[]>([]);
+  const [searchSuggestions, setSearchSuggestions] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
@@ -97,6 +99,7 @@ function Index() {
     setAsked(parsed.data.question);
     setAnswer("");
     setSources([]);
+    setSearchSuggestions("");
     setError("");
     setBusy(true);
     void navigate({ search: { q: parsed.data.question }, replace: true });
@@ -130,6 +133,7 @@ function Index() {
                 ? prev
                 : [...prev, event.source],
             );
+          if (event.type === "searchSuggestions") setSearchSuggestions(event.html);
           if (event.type === "done") done = true;
           if (event.type === "error") throw new Error(event.message);
         }
@@ -159,14 +163,11 @@ function Index() {
     <div className="site-shell">
       <header className="site-header">
         <Link to="/" search={{}} className="brand" aria-label="DoğruBilgi ana sayfa">
-          <span className="brand-mark">
-            <BookOpen size={22} strokeWidth={1.8} />
-            <span className="mark-dot" />
-          </span>
-          <span>
-            Doğru<span className="text-primary">Bilgi</span>
-            <span className="brand-period">.</span>
-          </span>
+          <img
+            src={logo.url}
+            alt="DoğruBilgi — Bilgiye inanma, önce sorgula!"
+            className="brand-logo"
+          />
         </Link>
         <nav aria-label="Ana menü">
           <a href="#nasil-calisir" className="nav-link">
@@ -324,6 +325,14 @@ function Index() {
                 </div>
               </div>
             )}
+            {searchSuggestions && (
+              <iframe
+                title="Google arama önerileri"
+                sandbox="allow-popups allow-popups-to-escape-sandbox"
+                srcDoc={searchSuggestions}
+                className="search-suggestions"
+              />
+            )}
             {!busy && answer && (
               <p className="answer-disclaimer">
                 <ShieldCheck size={14} />{" "}
@@ -452,10 +461,7 @@ function Index() {
       <footer className="site-footer">
         <div className="footer-top">
           <Link to="/" search={{}} className="brand footer-brand">
-            <BookOpen size={22} />{" "}
-            <span>
-              Doğru<span className="text-primary">Bilgi</span>.
-            </span>
+            <img src={logo.url} alt="DoğruBilgi" className="brand-logo footer-logo" />
           </Link>
           <span>Merak et. Sor. Öğren.</span>
           <button onClick={() => inputRef.current?.focus()} className="back-to-question">

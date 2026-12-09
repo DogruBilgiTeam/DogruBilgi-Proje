@@ -18,6 +18,7 @@ export type Source = z.infer<typeof sourceSchema>;
 export const researchEventSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("delta"), text: z.string() }),
   z.object({ type: z.literal("source"), source: sourceSchema }),
+  z.object({ type: z.literal("searchSuggestions"), html: z.string() }),
   z.object({ type: z.literal("done") }),
   z.object({ type: z.literal("error"), message: z.string() }),
 ]);
