@@ -6,5 +6,5 @@
 
 - [x] Apply the uploaded logo and browser-tab icon.
 - [x] Switch answers to the owner’s Gemini key and verify safeguards.
-- [ ] Publish the updated website.
+- [x] Request publication of the updated website.
 - [ ] Verify a live Gemini answer (waiting for GOOGLE_API_KEY).
