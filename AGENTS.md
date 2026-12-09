@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,13 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Application rules
+
+- Keep the single-question research interface in the home route; this is not a persistent chat product.
+- Run model calls only in `research.server.ts` through the Gateway SDK and stream typed events through `/api/answer`, so credentials stay server-side.
+- Source cards must come from provider citation annotations with safe HTTP(S) URLs, never model-invented links.
+- Define the editorial palette and reusable visual styles in `src/styles.css` with semantic tokens.
+- Exclude SDK-generated model declarations from lint formatting; regenerate them with the SDK CLI rather than editing generated files.
