@@ -1,4 +1,4 @@
-# Dogrubilgi
+# DogruBilgi
 
 Make me a website that shows you the correct information about the thing that the person asked
 
