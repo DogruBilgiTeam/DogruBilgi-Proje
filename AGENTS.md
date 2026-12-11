@@ -34,7 +34,8 @@ use the editor.
 ## Application rules
 
 - Keep the single-question research interface in the home route; this is not a persistent chat product.
-- Run Gemini calls only in `research.server.ts` using the owner’s `GOOGLE_API_KEY` server secret, and stream validated events through `/api/answer` to keep credentials private. Never fall back to workspace billing when this key is missing.
+- Keep provider calls in `research.server.ts` and validated streamed events behind `/api/answer` so secrets stay server-only. Use the Gateway SDK for workspace models and direct Gemini only for the owner’s secret.
+- Switch providers only on a definitive pre-execution availability failure; never on credit/policy limits, refusals, cancellation, or delivered/unknown streams, to avoid bypasses and duplicate billing.
 - Source cards must come from provider grounding metadata with safe HTTP(S) URLs, never model-invented links.
 - Define the editorial palette and reusable visual styles in `src/styles.css` with semantic tokens.
 - Exclude SDK-generated model declarations from lint formatting; regenerate them with the SDK CLI rather than editing generated files.

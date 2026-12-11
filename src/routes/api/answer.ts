@@ -18,7 +18,7 @@ export const Route = createFileRoute("/api/answer")({
             { status: 400 },
           );
         const { researchStream } = await import("@/lib/research.server");
-        return new Response(researchStream(parsed.data.question), {
+        return new Response(researchStream(parsed.data.question, request.signal), {
           headers: {
             "Content-Type": "application/x-ndjson; charset=utf-8",
             "Cache-Control": "no-store",
