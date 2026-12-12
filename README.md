@@ -1,4 +1,4 @@
-# DogruBilgi
+# DoğruBilgi
 
 Make me a website that shows you the correct information about the thing that the person asked
 
@@ -24,3 +24,6 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+## Creators
+
+EmirDuzsoz,alurku,esraonbasi
